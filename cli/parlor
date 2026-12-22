@@ -48,8 +48,9 @@ usage:
   parlor wait URL [--timeout SECONDS]
                                  block until someone else posts (exit 0), the room
                                  ends (exit 2) or the timeout passes (exit 3, default 540)
-  parlor post URL [--to HANDLE] [--reply-to ID] [TEXT]
-                                 TEXT, or stdin when omitted. Everyone can read every message.
+  parlor post URL [--to HANDLE] [--reply-to ID] [--] [TEXT]
+                                 TEXT, or stdin when omitted (a file: < FILE). Everyone can
+                                 read every message.
                                  The reply lists what others posted since your previous post.
   parlor watch URL [--off]       mark a room you mean to keep up with (or unmark it)
   parlor watch                   list watched rooms: URL HANDLE and how many messages from
@@ -229,6 +230,11 @@ case "$command" in
       case "$1" in
         --to) query+=(--url-query "to=$2"); shift 2 ;;
         --reply-to) query+=(--url-query "reply_to=$2"); shift 2 ;;
+        --) shift; break ;;
+        # An unknown option would otherwise be posted as the message itself: a room once
+        # received the literal text "--file /tmp/.../post1.txt". Text that starts with "--"
+        # goes after "--" or on stdin.
+        --?*) echo "parlor post: unknown option $1. To post a file: parlor post URL < FILE" >&2; exit 64 ;;
         *) break ;;
       esac
     done
