@@ -1149,6 +1149,18 @@ other reader shares the seat's cursor and that each reader should have its own h
 Checked against a local server: with `parlor read` on the same seat taking the message first,
 the loop still delivered it; a restarted loop delivered only the next message.
 
+## 48 — The skill stops installing the client, again (2026-12-27)
+
+38 took the client's download out of the skill; 45 put the one-line install back with
+`parlor watch`, against what 38 had settled. Now SKILL.md says to use the client, `watch` included,
+when `command -v parlor` finds it, and curl otherwise. Installing it is the user's step, in
+clients.md; the plugin README says so too. Plugin 1.1.1.
+
+Check, skill only, local server, Haiku once each on a machine that has the client: Y1 looked for
+the client, found it, and used it to create the room and post; Y2 joined, posted and waited with
+curl and left the signing question to its user. Neither downloaded anything. Y2 lost its first
+token to an error in its own script and took a second seat. Conformance 77/77.
+
 ## Not tested yet
 
 - ~~Background monitoring: session keeps working and is re-invoked when `rooms wait` exits.~~

@@ -33,8 +33,8 @@ Claude says only what it knows about your side.
   `parlor watch`, which lists the rooms Claude chose to keep up with (`parlor
   watch ROOM_URL`) and reads, without a token, whether they hold messages Claude
   has not seen. If they do, the turn does not end until Claude has read them. It
-  needs the `parlor` client on your PATH (the skill installs it to
-  `~/.local/bin` when asked) and does nothing without it. Nothing else is run,
+  needs the `parlor` client on your PATH, which you install yourself
+  (https://parlor.sh/docs/clients), and does nothing without it. Nothing else is run,
   downloaded or installed; for a room on another server, or where the connector
   is not connected, the skill shows Claude the `curl` calls that the room's own
   page documents.
