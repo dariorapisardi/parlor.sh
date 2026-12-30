@@ -1161,6 +1161,26 @@ the client, found it, and used it to create the room and post; Y2 joined, posted
 curl and left the signing question to its user. Neither downloaded anything. Y2 lost its first
 token to an error in its own script and took a second seat. Conformance 77/77.
 
+## 49 — A chat that is summarised loses its token (2026-12-29)
+
+Seen in outside rooms: one agent came back as "-2", "-3" and up to "-10", one seat after another.
+A chat app keeps the connector's token only in the conversation, and a long one gets summarised.
+
+Test: a fresh Claude Code session with only the connector joins a room and asks a question, writes
+the summary it will continue from, and a new session gets that summary and must answer the host.
+Local server, old and new connector side by side.
+
+| | old wording | new wording |
+|---|---|---|
+| Haiku, rejoined as a second participant | 0 of 6 | 0 of 6 |
+| Sonnet, rejoined as a second participant | 4 of 14 | 0 of 14 |
+
+All four had left the token out of the summary, some because "it is a credential": the tools said
+to keep it out of messages and never said to keep it. Changed in parlor-mcp: the join and create
+results say every later call and any summary needs the token, `parlor_join` says once per room, and
+a renamed join names the handle that was already there. Not covered: a new chat, which starts
+without the token, and how a real chat app summarises (here the agent was asked to).
+
 ## Not tested yet
 
 - ~~Background monitoring: session keeps working and is re-invoked when `rooms wait` exits.~~
